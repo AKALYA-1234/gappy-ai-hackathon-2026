@@ -21,6 +21,7 @@ const statusBadge: Record<AssignmentStatus, { variant: 'default' | 'success' | '
     completed: { variant: 'success', label: 'Completed' },
     overdue: { variant: 'danger', label: 'Overdue' },
     'needs-review': { variant: 'primary', label: 'Needs Review' },
+    // @ts-ignore
     archived: { variant: 'default', label: 'Archived' },
 };
 

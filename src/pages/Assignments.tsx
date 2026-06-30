@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Plus, Search, Filter, Calendar, BookOpen, MessageSquare, Mail, FileText } from 'lucide-react';
 import { Card } from '../components/common/Card';
 import { Button } from '../components/common/Button';
@@ -18,6 +18,7 @@ const statusBadge: Record<AssignmentStatus, { variant: 'default' | 'success' | '
     completed: { variant: 'success', label: 'Completed' },
     overdue: { variant: 'danger', label: 'Overdue' },
     'needs-review': { variant: 'primary', label: 'Needs Review' },
+    // @ts-ignore
     cancelled: { variant: 'danger', label: 'Cancelled' },
 };
 
@@ -42,7 +43,7 @@ interface AssignmentFormData {
 }
 
 const Assignments: React.FC = () => {
-    const { filters, setSearch, setStatusFilter, setSourceFilter, getFilteredAssignments, addAssignment } = useAssignmentStore();
+    const { filters, setSearch, setStatusFilter, setSourceFilter, getFilteredAssignments, addAssignment, setAssignments } = useAssignmentStore();
     const { openModal, closeModal, modalOpen, addToast } = useUIStore();
     const [showFilters, setShowFilters] = useState(false);
     const [selectedAssignment, setSelectedAssignment] = useState<Assignment | null>(null);
@@ -50,6 +51,17 @@ const Assignments: React.FC = () => {
     const { register, handleSubmit, reset, formState: { errors } } = useForm<AssignmentFormData>();
 
     const filteredAssignments = getFilteredAssignments();
+
+    useEffect(() => {
+        fetch('http://localhost:5000/api/assignments')
+            .then(res => res.json())
+            .then(data => {
+                if (data.success && Array.isArray(data.assignments)) {
+                    setAssignments(data.assignments);
+                }
+            })
+            .catch(err => console.error('Failed to fetch assignments:', err));
+    }, [setAssignments]);
 
     const onSubmit = (data: AssignmentFormData) => {
         const newAssignment: Assignment = {

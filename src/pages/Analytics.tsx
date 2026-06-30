@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import {
     BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
-    PieChart, Pie, Cell, Legend, LineChart, Line, AreaChart, Area,
+    PieChart, Pie, Cell, Legend, AreaChart, Area,
     RadialBarChart, RadialBar,
 } from 'recharts';
 import {
@@ -313,9 +313,10 @@ const Analytics: React.FC = () => {
                                 innerRadius={48}
                                 paddingAngle={3}
                                 label={({ cx, cy, midAngle, innerRadius, outerRadius, percent }) => {
+                                    const mAngle = midAngle || 0;
                                     const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
-                                    const x = cx + radius * Math.cos(-midAngle * Math.PI / 180);
-                                    const y = cy + radius * Math.sin(-midAngle * Math.PI / 180);
+                                    const x = cx + radius * Math.cos(-mAngle * Math.PI / 180);
+                                    const y = cy + radius * Math.sin(-mAngle * Math.PI / 180);
                                     const p = percent || 0;
                                     if (p < 0.05) return null;
                                     return (

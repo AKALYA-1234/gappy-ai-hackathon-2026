@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
-require('dotenv').config({ path: require('path').resolve(__dirname, '../.env') });
+require('dotenv').config({ path: require('path').resolve(__dirname, '.env') });
+console.log('GROQ Loaded:', !!process.env.GROQ_API_KEY);
 
 const extractRoute = require('./routes/extract');
 

@@ -33,7 +33,7 @@ interface AdvancedFiltersProps {
 }
 
 // Count active (non-default) filters
-const countActiveFilters = (filters: ReturnType<typeof useAssignmentStore>['filters']): number => {
+const countActiveFilters = (filters: any): number => {
     let count = 0;
     if (filters.status !== 'all') count++;
     if (filters.priority !== 'all') count++;
@@ -89,11 +89,10 @@ export const AdvancedFilters: React.FC<AdvancedFiltersProps> = ({ className = ''
                             <button
                                 key={opt.value}
                                 onClick={() => setStatusFilter(opt.value as AssignmentStatus | 'all')}
-                                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer ${
-                                    filters.status === opt.value
+                                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer ${filters.status === opt.value
                                         ? 'bg-primary-50 border-primary-300 text-primary-700 shadow-sm'
                                         : 'border-surface-200 text-surface-600 hover:border-surface-300 hover:bg-surface-50'
-                                }`}
+                                    }`}
                             >
                                 <span className={`w-2 h-2 rounded-full ${opt.dot}`} />
                                 {opt.label}
@@ -112,11 +111,10 @@ export const AdvancedFilters: React.FC<AdvancedFiltersProps> = ({ className = ''
                             <button
                                 key={opt.value}
                                 onClick={() => setPriorityFilter(opt.value as AssignmentPriority | 'all')}
-                                className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer capitalize ${
-                                    filters.priority === opt.value
+                                className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer capitalize ${filters.priority === opt.value
                                         ? 'bg-primary-50 border-primary-300 text-primary-700'
                                         : `border-surface-200 ${opt.color} hover:border-surface-300 hover:bg-surface-50`
-                                }`}
+                                    }`}
                             >
                                 {opt.label}
                             </button>

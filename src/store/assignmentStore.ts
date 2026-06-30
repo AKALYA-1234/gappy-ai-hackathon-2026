@@ -1,6 +1,5 @@
 import { create } from 'zustand';
 import type { Assignment, AssignmentStatus, AssignmentSource, AssignmentPriority } from '../types';
-import { mockAssignments } from '../utils/mockData';
 
 export interface AssignmentFilters {
     search: string;
@@ -27,6 +26,7 @@ interface AssignmentStore {
     updateAssignment: (id: string, updates: Partial<Assignment>) => void;
     deleteAssignment: (id: string) => void;
     getFilteredAssignments: () => Assignment[];
+    setAssignments: (assignments: Assignment[]) => void;
 }
 
 const defaultFilters: AssignmentFilters = {
@@ -40,8 +40,10 @@ const defaultFilters: AssignmentFilters = {
 };
 
 export const useAssignmentStore = create<AssignmentStore>((set, get) => ({
-    assignments: mockAssignments,
+    assignments: [],
     filters: { ...defaultFilters },
+
+    setAssignments: (assignments) => set({ assignments }),
 
     setSearch: (search) => set((state) => ({ filters: { ...state.filters, search } })),
     setStatusFilter: (status) => set((state) => ({ filters: { ...state.filters, status } })),
